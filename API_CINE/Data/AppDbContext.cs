@@ -5,6 +5,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace API_CINE.Data;
 
+// NUESTRA BD
+
 public class AppDbContext(DbContextOptions<AppDbContext> opciones) : IdentityDbContext<IdentityUser>(opciones)
 {
 
@@ -31,7 +33,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> opciones) : IdentityDbC
 
             entidad.Property(c => c.Telefono).HasMaxLength(15);
 
-            // UN CLIENTE PERTENECE A UN USUARIO DE IDENTITY ( 1 A 1 ) , SI SE BORRA EL USUARIO EL CLIENTE QUEDA SIN VINCULAR
+            // UN CLIENTE PERTENECE A UN USUARIO DE IDENTITY , SI SE BORRA EL USUARIO EL CLIENTE QUEDA SIN VINCULAR
             entidad.HasOne<IdentityUser>()
                    .WithOne()
                    .HasForeignKey<Cliente>(c => c.UsuarioId)
@@ -100,6 +102,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> opciones) : IdentityDbC
            entidad.Property(p => p.Precio).IsRequired();
 
            entidad.Property(p => p.Estado).HasMaxLength(20).IsRequired();
+            
            // RESTRICT : NO SE PUEDE BORRAR UN CLIENTE CON TICKETS
 
            entidad.HasOne(t => t.Cliente)
