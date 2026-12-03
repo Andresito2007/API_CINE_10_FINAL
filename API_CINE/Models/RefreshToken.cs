@@ -10,6 +10,6 @@ public class RefreshToken
     public DateTime CreadoEn { get; set; }
     public DateTime? RevocadoEn { get; set; }     // NULL = ACTIVO
 
-    public bool EstaRevocado => RevocadoEn != null;   // SOLO GET : EF NO LO MAPEA
+    public bool EstaRevocado => RevocadoEn != null;   // SI ES NULL ES FALSE
     public bool EstaExpirado => DateTime.UtcNow >= Expira;
 }
