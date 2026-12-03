@@ -17,7 +17,7 @@ public class TicketsController : ControllerBase
 {
     private ITicketService _service;
 
-    // INYECCION DE DEPENDENCIAS : .NET ENTREGA LA IMPLEMENTACION REGISTRADA EN Program.cs ( TicketService )
+    // INYECCION DE DEPENDENCIAS 
     public TicketsController(ITicketService service)
     {
         _service = service;
