@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace API_CINE.Controllers;
 
-// EL CONTROLLER SOLO RECIBE LA PETICION Y DELEGA : LA LOGICA DE NEGOCIO VIVE EN EL SERVICIO
+//  EL CONTROLLER RECIBE LA PETICIONES HECHAS POR POSTMAN 
 
 [ApiController]
 [Route("api/tickets")]
@@ -23,7 +23,7 @@ public class TicketsController : ControllerBase
         _service = service;
     }
 
-    // QUIEN HACE LA PETICION : SE ARMA CON LOS CLAIMS DEL TOKEN ( ID DEL USUARIO Y SI ES ADMIN )
+    //  PARA VERIFICAR QUIEN HACE LA PETICION ( SI ES USUSARIO O ADMIN)
     private UsuarioActual Actual => new(
         User.FindFirstValue(ClaimTypes.NameIdentifier)!,
         User.IsInRole("admin"));
