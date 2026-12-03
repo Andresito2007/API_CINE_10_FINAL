@@ -12,10 +12,10 @@ public class Cliente
 
     public string? Telefono { get; set; }
 
-    // ID DEL USUARIO DE IDENTITY DUEÑO DE ESTE CLIENTE ( NULL = CLIENTE SIN CUENTA, EJ. LOS SEMBRADOS )
+    // ID DEL USUARIO DE EF , DUEÑO DE ESTE CLIENTE
     public string? UsuarioId { get; set; }
 
-    // [JsonIgnore] EVITA EL CICLO Cliente -> Tickets -> Cliente AL SERIALIZAR
+    // PARA QUE PUEDA IGNORAR ESTA PROPIEDAD DE NAVEGACION
     [JsonIgnore]
     public List<Ticket> Tickets { get; private set; } = [];
 
